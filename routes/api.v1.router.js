@@ -1,0 +1,14 @@
+import { Router } from "express";
+import homeRouter from "./home.router.js";
+import authRouter from "./auth.router.js";
+import studentRouter from "./student.router.js";
+
+const router = Router({ mergeParams: true });
+
+router.use("/", homeRouter);
+router.use("/auth", authRouter);
+router.use("/students", studentRouter);
+
+
+export default router;
+

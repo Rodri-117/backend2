@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
-import dotenv from 'dotenv';
-dotenv.config();
+import env from "../config/models/env.config.js";
 
 const baseMongooseOpts = {
     serverSelectionTimeoutMS: 10000,
@@ -8,7 +7,7 @@ const baseMongooseOpts = {
 
 export const connectToMongoDB = async () => {
     try {
-        const uri = process.env.MONGO_URI;
+        const uri = env.MONGO_URI;
         if (!uri) throw new Error("Falta MONGO_URI en el .env");
         await mongoose.connect(uri, baseMongooseOpts);
         console.log('✅ MongoDB conectado exitosamente.!!');

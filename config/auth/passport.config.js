@@ -1,8 +1,7 @@
 import passport from "passport";
 import { Strategy as JwtStrategy } from "passport-jwt";
-import bcrypt from "bcrypt";
 import User from "../models/User.js";
-import dotenv from "dotenv";
+import env from "../config/models/env.config.js";
 dotenv.config();
 
 
@@ -18,7 +17,7 @@ export function initializePassport() {
     passport.use(`jwt-cookie`, new JwtStrategy(
         {
             jwtFromRequest: cookieExtractor,
-            secretOrKey: process.env.JWT_SECRET
+            secretOrKey: env.JWT_SECRET
         },
         async (payload, done) => {
             try {
@@ -31,5 +30,3 @@ export function initializePassport() {
         }
     ))
 }     
-
-    
